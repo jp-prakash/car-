@@ -1,377 +1,74 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Elite Cars Showroom</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
+<div class="cars" id="carList">
 
-    body {
-      background: #111;
-      color: #fff;
-    }
+  <article class="card" data-name="porsche 911">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/2027-porsche-911-gt4-r.jpg" alt="Porsche 911">
+    <h3>Porsche 911</h3>
+    <p class="price">₹2.00 Crore</p>
+    <button class="book-button" data-car="Porsche 911">Book Now</button>
+  </article>
 
-    header {
-      background: #080808;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
+  <article class="card" data-name="bmw m4">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/360_F_1149170369_cZlB88kDbd7FG6y4rppbcJaZOO6W03Lx.jpg" alt="BMW M4">
+    <h3>BMW M4</h3>
+    <p class="price">₹1.50 Crore</p>
+    <button class="book-button" data-car="BMW M4">Book Now</button>
+  </article>
 
-    .logo {
-      color: #ff4b1f;
-      font-size: 25px;
-      font-weight: bold;
-    }
+  <article class="card" data-name="mercedes benz">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/360_F_422197359_RFDI9IkzMaInk2tLqsGszTlPo2kHiQy0.jpg" alt="Mercedes Benz">
+    <h3>Mercedes Benz</h3>
+    <p class="price">₹1.80 Crore</p>
+    <button class="book-button" data-car="Mercedes Benz">Book Now</button>
+  </article>
 
-    nav {
-      display: flex;
-      gap: 22px;
-    }
+  <article class="card" data-name="audi">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/48.jpg" alt="Audi">
+    <h3>Audi</h3>
+    <p class="price">₹1.25 Crore</p>
+    <button class="book-button" data-car="Audi">Book Now</button>
+  </article>
 
-    nav a {
-      color: white;
-      text-decoration: none;
-    }
+  <article class="card" data-name="lamborghini">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/bmw-7167495_1280.jpg" alt="Lamborghini">
+    <h3>Lamborghini</h3>
+    <p class="price">₹4.00 Crore</p>
+    <button class="book-button" data-car="Lamborghini">Book Now</button>
+  </article>
 
-    nav a:hover {
-      color: #ff4b1f;
-    }
+  <article class="card" data-name="ferrari">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/cb86ecc843c67f19bf9041ffd7371734.jpg" alt="Ferrari">
+    <h3>Ferrari</h3>
+    <p class="price">₹3.50 Crore</p>
+    <button class="book-button" data-car="Ferrari">Book Now</button>
+  </article>
 
-    .hero {
-      min-height: 440px;
-      padding: 80px 8%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        linear-gradient(90deg, #000c, #0005),
-        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1600")
-        center/cover;
-    }
+  <article class="card" data-name="range rover">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/images+(1).jfif" alt="Range Rover">
+    <h3>Range Rover</h3>
+    <p class="price">₹2.50 Crore</p>
+    <button class="book-button" data-car="Range Rover">Book Now</button>
+  </article>
 
-    .hero h1 {
-      max-width: 650px;
-      font-size: clamp(36px, 6vw, 58px);
-      margin-bottom: 15px;
-    }
+  <article class="card" data-name="rolls royce">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/images.jfif" alt="Rolls Royce">
+    <h3>Rolls Royce</h3>
+    <p class="price">₹8.00 Crore</p>
+    <button class="book-button" data-car="Rolls Royce">Book Now</button>
+  </article>
 
-    .hero p {
-      font-size: 18px;
-      margin-bottom: 25px;
-    }
+  <article class="card" data-name="ford mustang">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/pexels-gerxrd-25-1469882273-28944065.jpg" alt="Ford Mustang">
+    <h3>Ford Mustang</h3>
+    <p class="price">₹1.00 Crore</p>
+    <button class="book-button" data-car="Ford Mustang">Book Now</button>
+  </article>
 
-    button {
-      background: #ff4b1f;
-      color: white;
-      border: 0;
-      border-radius: 5px;
-      padding: 12px 20px;
-      font-size: 16px;
-      cursor: pointer;
-    }
+  <article class="card" data-name="tesla">
+    <img src="https://amzn-joe.s3.eu-north-1.amazonaws.com/race-car-7624025_1280.jpg" alt="Tesla">
+    <h3>Tesla</h3>
+    <p class="price">₹90 Lakhs</p>
+    <button class="book-button" data-car="Tesla">Book Now</button>
+  </article>
 
-    button:hover {
-      background: #d93812;
-    }
-
-    .hero button {
-      width: fit-content;
-    }
-
-    .section-title {
-      text-align: center;
-      padding: 42px 15px 25px;
-      font-size: 32px;
-    }
-
-    .search-box {
-      display: block;
-      width: min(420px, 84%);
-      margin: 0 auto 25px;
-      padding: 12px 15px;
-      border: 1px solid #555;
-      border-radius: 5px;
-      background: #222;
-      color: white;
-      font-size: 16px;
-    }
-
-    .cars {
-      padding: 0 8% 55px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 24px;
-    }
-
-    .card {
-      background: #222;
-      border-radius: 10px;
-      overflow: hidden;
-      text-align: center;
-      padding-bottom: 20px;
-    }
-
-    .card img {
-      display: block;
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-    }
-
-    .card h3 {
-      margin: 17px 10px 8px;
-    }
-
-    .price {
-      color: #ff6845;
-      font-size: 19px;
-      margin-bottom: 15px;
-    }
-
-    .about,
-    .contact {
-      padding: 45px 10%;
-      text-align: center;
-      line-height: 1.8;
-    }
-
-    .about {
-      background: #222;
-    }
-
-    .about h2,
-    .contact h2 {
-      margin-bottom: 15px;
-    }
-
-    footer {
-      background: #080808;
-      color: #aaa;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 5;
-      background: #000b;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-    }
-
-    .modal[hidden] {
-      display: none;
-    }
-
-    .modal-content {
-      width: min(420px, 100%);
-      background: #222;
-      padding: 25px;
-      border-radius: 10px;
-    }
-
-    .modal-content h2 {
-      margin-bottom: 15px;
-    }
-
-    .modal-content label {
-      display: block;
-      margin: 12px 0 6px;
-    }
-
-    .modal-content input {
-      width: 100%;
-      padding: 11px;
-      border: 1px solid #555;
-      border-radius: 5px;
-      background: #111;
-      color: white;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .cancel-button {
-      background: #555;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-      }
-
-      nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 15px;
-      }
-
-      .hero {
-        min-height: 380px;
-      }
-    }
-  </style>
-</head>
-
-<body>
-  <header>
-    <div class="logo">ELITE CARS</div>
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#cars">Cars</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="home">
-      <h1>Find Your Dream Car</h1>
-      <p>Luxury cars. Premium experience. Best deals.</p>
-      <button id="exploreButton" type="button">Explore Cars</button>
-    </section>
-
-    <section id="cars">
-      <h2 class="section-title">Our Luxury Cars</h2>
-      <input
-        class="search-box"
-        id="carSearch"
-        type="search"
-        placeholder="Search for a car..."
-        aria-label="Search cars"
-      >
-
-      <div class="cars" id="carList">
-        <article class="card" data-name="porsche 911">
-          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="Porsche 911">
-          <h3>Porsche 911</h3>
-          <p class="price">₹2.00 Crore</p>
-          <button class="book-button" data-car="Porsche 911" type="button">Book Now</button>
-        </article>
-
-        <article class="card" data-name="bmw m4">
-          <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800" alt="BMW M4">
-          <h3>BMW M4</h3>
-          <p class="price">₹1.50 Crore</p>
-          <button class="book-button" data-car="BMW M4" type="button">Book Now</button>
-        </article>
-
-        <article class="card" data-name="mercedes benz">
-          <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=800" alt="Mercedes Benz">
-          <h3>Mercedes Benz</h3>
-          <p class="price">₹1.80 Crore</p>
-          <button class="book-button" data-car="Mercedes Benz" type="button">Book Now</button>
-        </article>
-
-        <article class="card" data-name="sports car">
-          <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=800" alt="Sports car">
-          <h3>Sports Car</h3>
-          <p class="price">₹1.20 Crore</p>
-          <button class="book-button" data-car="Sports Car" type="button">Book Now</button>
-        </article>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <h2>About Us</h2>
-      <p>
-        Welcome to Elite Cars Showroom. We provide premium luxury cars
-        and a great customer experience. Choose your dream car and enjoy your journey.
-      </p>
-    </section>
-
-    <section class="contact" id="contact">
-      <h2>Contact Us</h2>
-      <p>Email: elitecars@gmail.com</p>
-      <p>Phone: +91 98765 43210</p>
-      <p>Location: Coimbatore, Tamil Nadu</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2026 Elite Cars Showroom. All Rights Reserved.</p>
-  </footer>
-
-  <div class="modal" id="bookingModal" hidden>
-    <form class="modal-content" id="bookingForm">
-      <h2>Book a Test Drive</h2>
-      <p>Selected car: <strong id="selectedCar"></strong></p>
-
-      <label for="customerName">Your name</label>
-      <input id="customerName" name="name" type="text" required>
-
-      <label for="customerPhone">Phone number</label>
-      <input id="customerPhone" name="phone" type="tel" required>
-
-      <div class="modal-actions">
-        <button type="submit">Submit Booking</button>
-        <button class="cancel-button" id="closeModal" type="button">Cancel</button>
-      </div>
-    </form>
-  </div>
-
-  <script>
-    const carSearch = document.getElementById("carSearch");
-    const carCards = document.querySelectorAll(".card");
-    const bookingModal = document.getElementById("bookingModal");
-    const selectedCar = document.getElementById("selectedCar");
-    const bookingForm = document.getElementById("bookingForm");
-
-    document.getElementById("exploreButton").addEventListener("click", () => {
-      document.getElementById("cars").scrollIntoView({ behavior: "smooth" });
-    });
-
-    carSearch.addEventListener("input", () => {
-      const searchText = carSearch.value.trim().toLowerCase();
-
-      carCards.forEach((card) => {
-        const carName = card.dataset.name;
-        card.style.display = carName.includes(searchText) ? "" : "none";
-      });
-    });
-
-    document.querySelectorAll(".book-button").forEach((button) => {
-      button.addEventListener("click", () => {
-        selectedCar.textContent = button.dataset.car;
-        bookingModal.hidden = false;
-        document.getElementById("customerName").focus();
-      });
-    });
-
-    document.getElementById("closeModal").addEventListener("click", () => {
-      bookingModal.hidden = true;
-    });
-
-    bookingModal.addEventListener("click", (event) => {
-      if (event.target === bookingModal) {
-        bookingModal.hidden = true;
-      }
-    });
-
-    bookingForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const customerName = document.getElementById("customerName").value.trim();
-      alert(`Thank you, ${customerName}! Your booking request for ${selectedCar.textContent} has been received.`);
-
-      bookingForm.reset();
-      bookingModal.hidden = true;
-    });
-  </script>
-</body>
-</html>
+</div>
